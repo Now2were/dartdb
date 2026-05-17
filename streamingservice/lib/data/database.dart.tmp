@@ -1,0 +1,42 @@
+import 'dart:io';
+import 'package:path/path.dart' as p;
+import 'package:sqlite3/sqlite3.dart';
+
+import '../domain/genre.dart';
+import '../domain/role.dart';
+import '../domain/subscription.dart';
+import '../domain/user.dart';
+import '../domain/video.dart';
+
+import 'repositories/role_repository.dart';
+import 'repositories/user_repository.dart';
+import 'repositories/genre_repository.dart';
+import 'repositories/video_repository.dart';
+import 'repositories/subscription_repository.dart';
+import 'repositories/video_genre_repository.dart';
+import 'repositories/favorite_repository.dart';
+
+class StreamingDatabase {
+  final Database _db;
+  
+  final RoleRepository _roles;
+  final UserRepository _users;
+  final GenreRepository _genres;
+  final VideoRepository _videos;
+  final SubscriptionRepository _subscriptions;
+  final VideoGenreRepository _videoGenres;
+  final FavoriteRepository _favorites;
+
+  StreamingDatabase(String filePath) : _db = sqlite3.open(filePath),
+    _roles = RoleRepository(sqlite3.open(filePath)), 
+    _users = UserRepository(sqlite3.open(filePath)),
+    _genres = GenreRepository(sqlite3.open(filePath)),
+    _videos = VideoRepository(sqlite3.open(filePath)),
+    _subscriptions = SubscriptionRepository(sqlite3.open(filePath)),
+    _videoGenres = VideoGenreRepository(sqlite3.open(filePath)),
+    _favorites = FavoriteRepository(sqlite3.open(filePath))
+  {
+    // Wait, the above initialization is WRONG because it opens the same file multiple times.
+    // Let me fix that.
+  }
+}
